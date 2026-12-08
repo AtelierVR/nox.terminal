@@ -92,6 +92,18 @@ namespace Nox.Terminal.Runtime {
 			}
 		}
 
+		/// <summary>Empties the history file, so the next session starts with nothing to recall.</summary>
+		public static void Clear() {
+			try {
+				var path = FilePath;
+
+				if (File.Exists(path))
+					File.Delete(path);
+			} catch (Exception exception) {
+				Logger.LogWarning($"Unable to clear the terminal history: {exception.Message}", nameof(CommandHistory));
+			}
+		}
+
 		/// <summary>Drops the empty entries and keeps only the most recent ones.</summary>
 		private static List<string> Trim(IEnumerable<string> entries) {
 			var trimmed = entries
