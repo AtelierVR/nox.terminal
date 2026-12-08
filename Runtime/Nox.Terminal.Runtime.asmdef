@@ -5,6 +5,7 @@
     "UniTask",
     "Nox.Terminal",
     "Nox.CCK",
+    "Nox.CCK.UI",
     "Nox.UI",
     "Unity.TextMeshPro",
     "Newtonsoft.Json",

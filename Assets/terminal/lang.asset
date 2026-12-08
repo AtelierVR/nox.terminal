@@ -31,6 +31,12 @@ MonoBehaviour:
       value: "{0}"
     - key: terminal.page.title.default
       value: "Terminal"
+    - key: terminal.page.prompt
+      value: "> "
+    - key: terminal.page.placeholder
+      value: "Type a command..."
+    - key: terminal.page.hint
+      value: "Type a command and press Enter. Type 'help' to list the commands."
     - key: terminal.command.help.no_commands
       value: "No commands available."
     - key: terminal.command.getenv.label
@@ -61,6 +67,14 @@ MonoBehaviour:
       value: Clear the terminal screen
     - key: terminal.command.echo.short
       value: Display a line of text
+    - key: terminal.command.color.short
+      value: Show or set the colours of the terminal
+    - key: terminal.command.font.short
+      value: Show or set the size of the characters
+    - key: terminal.command.history.short
+      value: List or clear the command history
+    - key: terminal.command.reset.short
+      value: Reset the terminal to its default look
     - key: terminal.command.set.short
       value: Set an environment variable
     - key: terminal.command.get.short
@@ -79,6 +93,38 @@ MonoBehaviour:
       value: Clear all content from the terminal screen, providing a fresh display area.
     - key: terminal.command.echo.description
       value: Display the specified text string to the terminal output.
+    - key: terminal.command.color.description
+      value: Show the colours in use, or set them. The colours are kept in the FG and BG variables of the terminal, so the set and getenv commands work too.
+    - key: terminal.command.font.description
+      value: Show or set the size of a character of the grid. The size is kept in the FONT variable of the terminal.
+    - key: terminal.command.history.description
+      value: List the last commands typed in the terminal, or clear the history of every session.
+    - key: terminal.command.reset.description
+      value: Empty the screen and the scrollback, and give the terminal its default colours and size back.
+    - key: terminal.command.color.current
+      value: "Foreground {0}, background {1}."
+    - key: terminal.command.color.set
+      value: "Foreground {0}, background {1}."
+    - key: terminal.command.color.reset
+      value: Colours restored to the ones of the theme.
+    - key: terminal.command.color.invalid
+      value: "'{0}' is not a colour (use a name, #RRGGBB or rgb(r,g,b))."
+    - key: terminal.command.color.usage
+      value: "Usage: {0}"
+    - key: terminal.command.font.current
+      value: "The characters are {0} pixels high."
+    - key: terminal.command.font.set
+      value: "The characters are now {0} pixels high."
+    - key: terminal.command.font.invalid
+      value: "'{0}' is not a size between {1} and {2}."
+    - key: terminal.command.history.empty
+      value: The history is empty.
+    - key: terminal.command.history.cleared
+      value: The history has been cleared.
+    - key: terminal.command.history.usage
+      value: "Usage: {0}"
+    - key: terminal.command.reset.done
+      value: The terminal has been reset.
     - key: terminal.command.set.description
       value: Set the value of an environment variable. Requires a variable name and value as arguments.
     - key: terminal.command.get.description
