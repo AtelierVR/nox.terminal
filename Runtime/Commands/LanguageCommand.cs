@@ -106,10 +106,8 @@ namespace Nox.Terminal.Commands {
 			}
 
 			var requested = parts[1].Trim();
-			var target = languages.FirstOrDefault(language => language.Equals(requested, StringComparison.OrdinalIgnoreCase))
-				?? languages.FirstOrDefault(language => language.StartsWith(requested, StringComparison.OrdinalIgnoreCase));
 
-			if (string.IsNullOrEmpty(target)) {
+			if (!TryApply(requested)) {
 				if (context.CanPrinting())
 					context.PrintLn(LanguageManager.Get(
 						"terminal.command.lang.not_found",
@@ -121,17 +119,35 @@ namespace Nox.Terminal.Commands {
 				return true;
 			}
 
+			if (context.CanPrinting())
+				context.PrintLn(LanguageManager.Get("terminal.command.lang.set", new object[] { LanguageManager.CurrentLanguage }));
+
+			context.SetResult(LanguageManager.CurrentLanguage);
+
+			return true;
+		}
+
+		/// <summary>
+		/// Switches the interface to a language of the loaded packs, and stores it where the settings entry
+		/// does. It is what the <c>LANG</c> variable of the terminal goes through as well.
+		/// </summary>
+		public static bool TryApply(string requested) {
+			if (string.IsNullOrWhiteSpace(requested))
+				return false;
+
+			var languages = Languages;
+
+			var target = languages.FirstOrDefault(language => language.Equals(requested, StringComparison.OrdinalIgnoreCase))
+				?? languages.FirstOrDefault(language => language.StartsWith(requested, StringComparison.OrdinalIgnoreCase));
+
+			if (string.IsNullOrEmpty(target))
+				return false;
+
 			LanguageManager.CurrentLanguage = target;
 
-			// Same path as the settings entry, so the terminal, the settings UI and the file agree.
 			var config = Config.Load();
 			config.Set("settings.accessibility.interface.language", target);
 			config.Save();
-
-			if (context.CanPrinting())
-				context.PrintLn(LanguageManager.Get("terminal.command.lang.set", new object[] { target }));
-
-			context.SetResult(target);
 
 			return true;
 		}
