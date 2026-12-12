@@ -7,8 +7,7 @@
         "Nox.Terminal",
         "Nox.Terminal.Runtime",
         "Nox.Editor.Panel",
-        "UniTask"
-    ],
+        "UniTask"],
     "includePlatforms": [
         "Editor"
     ],

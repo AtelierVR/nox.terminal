@@ -9,8 +9,7 @@
     "Nox.UI",
     "Unity.TextMeshPro",
     "Newtonsoft.Json",
-    "Unity.InputSystem"
-  ],
+    "Unity.InputSystem"],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
