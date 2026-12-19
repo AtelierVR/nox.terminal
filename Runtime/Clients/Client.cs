@@ -32,13 +32,17 @@ namespace Nox.Terminal.Clients {
 		public void OnInitializeClient(IClientModCoreAPI api) {
 			Instance = this;
 			CoreAPI = api;
+		}
 
+		public void OnPostInitializeClient() {
 			var documents = UiAPI?.Documents;
-			if (documents != null)
-				_documents = new[] {
-					documents.Register(new DocumentGenerator(TerminalDocument.Create)),
-					documents.Register(TerminalWidget.Generator())
-				};
+			if (documents == null)
+				return;
+
+			_documents = new[] {
+				documents.Register(new DocumentGenerator(TerminalDocument.Create)),
+				documents.Register(TerminalWidget.Generator())
+			};
 		}
 
 		public void OnDisposeClient() {
