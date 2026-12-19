@@ -300,12 +300,16 @@ namespace Nox.Terminal.Clients {
 		/// </para>
 		/// </summary>
 		IReadOnlyList<string> IKeyboardSuggestions.Suggest(string word, string text, int count) {
-			var words = count > 0 && Main.Instance != null
-				? Main.Instance.AutoComplete(text)
-				: null;
+			if (count <= 0 || Main.Instance == null)
+				return Array.Empty<string>();
+
+			if (string.IsNullOrWhiteSpace(text))
+				return Commands(count);
+
+			var words = Main.Instance.AutoComplete(text);
 
 			if (words == null || words.Length == 0)
-				return System.Array.Empty<string>();
+				return Array.Empty<string>();
 
 			var result = new List<string>(count);
 
@@ -326,6 +330,30 @@ namespace Nox.Terminal.Clients {
 			}
 
 			return result;
+		}
+
+		private static IReadOnlyList<string> Commands(int count) {
+			var names = new List<string>(count) { "help" };
+
+			foreach (var command in Main.Instance.GetRegistered()) {
+				if (command is not IHelper helper)
+					continue;
+
+				var name = helper.GetName();
+
+				if (string.IsNullOrEmpty(name) || names.Contains(name))
+					continue;
+
+				names.Add(name);
+			}
+
+			if (names.Count > 1)
+				names.Sort(1, names.Count - 1, StringComparer.OrdinalIgnoreCase);
+
+			if (names.Count > count)
+				names.RemoveRange(count, names.Count - count);
+
+			return names;
 		}
 
 		#endregion
